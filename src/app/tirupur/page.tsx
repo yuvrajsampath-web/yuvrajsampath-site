@@ -56,25 +56,25 @@ export default function PortalDashboard() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-2">
         {CATEGORIES.map((c) => (
           <Link
             key={c.slug}
             href={`/${PORTAL_PATH}/writings/new?category=${c.slug}`}
-            className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-amber hover:text-amber transition-colors"
+            className="rounded-full border border-line px-3 py-1.5 text-sm whitespace-nowrap hover:border-amber hover:text-amber transition-colors"
           >
             + {c.tamil}
           </Link>
         ))}
         <Link
           href={`/${PORTAL_PATH}/media/new`}
-          className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-amber hover:text-amber transition-colors"
+          className="rounded-full border border-line px-3 py-1.5 text-sm whitespace-nowrap hover:border-amber hover:text-amber transition-colors"
         >
           + குயில்
         </Link>
         <Link
           href={`/${PORTAL_PATH}/gallery/new`}
-          className="rounded-full border border-line px-4 py-1.5 text-sm hover:border-amber hover:text-amber transition-colors"
+          className="rounded-full border border-line px-3 py-1.5 text-sm whitespace-nowrap hover:border-amber hover:text-amber transition-colors"
         >
           + தேன் குருவி
         </Link>

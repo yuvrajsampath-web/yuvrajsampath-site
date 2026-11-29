@@ -25,15 +25,15 @@ export function TopNav() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-5 px-6 py-3">
+      <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-4 lg:px-6 py-3">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <LogoMark size={32} />
-          <span className="font-display text-base">Yuvraj Sampath</span>
+          <span className="font-display text-base sm:hidden xl:inline">Yuvraj Sampath</span>
         </Link>
 
         <nav
           aria-label="Sections"
-          className="hidden flex-wrap gap-x-5 gap-y-2 sm:flex sm:flex-1"
+          className="hidden flex-nowrap justify-center gap-x-3 sm:flex sm:flex-1 lg:gap-x-5"
         >
           {CATEGORIES.map((c) => (
             <NavLink key={c.slug} href={`/${c.slug}`} tamil={c.tamil} english={c.english} />
@@ -43,7 +43,7 @@ export function TopNav() {
           <NavLink href="/gallery" tamil="தேன் குருவி" english="Gallery" />
         </nav>
 
-        <div className="flex shrink-0 items-center gap-4">
+        <div className="flex shrink-0 items-center gap-3 lg:gap-4">
           <Link href="/about" className="text-sm text-muted transition-colors hover:text-amber">
             About
           </Link>

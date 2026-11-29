@@ -12,7 +12,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
     <div className="flex flex-col flex-1 bg-paper">
       <AuthGate>
         <PortalHeader />
-        <main className="flex-1 mx-auto w-full max-w-3xl px-6 py-10">{children}</main>
+        <main className="flex-1 mx-auto w-full max-w-4xl px-6 py-10">{children}</main>
       </AuthGate>
     </div>
   );
