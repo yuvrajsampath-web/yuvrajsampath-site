@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import type { Firestore } from "firebase-admin/firestore";
-import { CATEGORY_BY_SLUG, type CategorySlug } from "./categories";
+import { CATEGORIES, CATEGORY_BY_SLUG, type CategorySlug } from "./categories";
 import { stripHtml } from "./format";
 import type { Book, GalleryPhoto, MediaEntry, Writing } from "./types";
 import { MOCK_BOOKS, MOCK_GALLERY, MOCK_MEDIA, MOCK_WRITINGS } from "./mock-data";
@@ -365,5 +365,29 @@ export const getGalleryPhotos = cache(async (): Promise<GalleryPhoto[]> => {
     // Same as getBooks()/getArchive(): an empty result is a real, valid state
     // (no photos added yet), not "not connected" — don't fall back to mock.
     return snap.docs.map((d) => ({ id: d.id, ...d.data() }) as GalleryPhoto);
+  });
+});
+
+/**
+ * Entry counts for the homepage tiles. Uses Firestore count() aggregations,
+ * which bill ~1 read per 1000 index entries instead of one read per document.
+ */
+export const getContentCounts = cache(async (): Promise<Record<string, number>> => {
+  const fallback: Record<string, number> = { media: MOCK_MEDIA.length, gallery: MOCK_GALLERY.length };
+  for (const w of MOCK_WRITINGS) fallback[w.category] = (fallback[w.category] ?? 0) + 1;
+
+  return withAdmin(fallback, async (db) => {
+    const counts: Record<string, number> = {};
+    await Promise.all([
+      ...CATEGORIES.map(async (c) => {
+        const snap = await db.collection("writings").where("category", "==", c.slug).count().get();
+        counts[c.slug] = snap.data().count;
+      }),
+      ...(["media", "gallery"] as const).map(async (name) => {
+        const snap = await db.collection(name).count().get();
+        counts[name] = snap.data().count;
+      }),
+    ]);
+    return counts;
   });
 });
