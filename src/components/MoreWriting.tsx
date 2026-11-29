@@ -12,12 +12,15 @@ export interface Preview {
 export function MoreWriting({
   previews,
   media,
+  gallery,
 }: {
   previews: Record<CategorySlug, Preview[]>;
   media?: Preview[];
+  gallery?: Preview[];
 }) {
   const categories = Object.keys(previews) as CategorySlug[];
   const latestMedia = media?.[0];
+  const latestGallery = gallery?.[0];
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
@@ -68,6 +71,27 @@ export function MoreWriting({
               </p>
               <p className="mt-1 font-display text-base group-hover:text-amber transition-colors">
                 {latestMedia.title || latestMedia.snippet}
+              </p>
+            </Link>
+          ) : (
+            <p className="mt-2 text-sm text-muted">Nothing published here yet.</p>
+          )}
+        </div>
+
+        <div>
+          <Link href="/gallery" className="group flex items-baseline gap-2">
+            <span className="font-tamil-body text-lg group-hover:text-amber transition-colors">
+              தேன் குருவி
+            </span>
+            <span className="text-xs tracking-[0.1em] uppercase text-muted">Gallery</span>
+          </Link>
+          {latestGallery ? (
+            <Link href="/gallery" className="group mt-2 block">
+              <p className="text-xs uppercase tracking-wide text-muted tabular-nums">
+                {formatDate(latestGallery.publishedAt)}
+              </p>
+              <p className="mt-1 font-display text-base group-hover:text-amber transition-colors">
+                {latestGallery.title}
               </p>
             </Link>
           ) : (

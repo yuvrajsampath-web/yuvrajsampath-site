@@ -4,7 +4,7 @@ import { HomeHero } from "@/components/HomeHero";
 import { MoreWriting, type Preview } from "@/components/MoreWriting";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CATEGORY_BY_SLUG } from "@/lib/categories";
-import { getLatestDaily, getMedia, getRecentByCategory } from "@/lib/data";
+import { getGalleryPhotos, getLatestDaily, getMedia, getRecentByCategory } from "@/lib/data";
 import { stripHtml } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -24,9 +24,10 @@ const PREVIEW_CATEGORIES = ["daily", "poetry", "essay", "shortstory", "naganavai
 const PREVIEW_COUNT = 5;
 
 export default async function HomePage() {
-  const [latestDaily, mediaEntries, ...archives] = await Promise.all([
+  const [latestDaily, mediaEntries, galleryPhotos, ...archives] = await Promise.all([
     getLatestDaily(),
     getMedia(),
+    getGalleryPhotos(),
     ...PREVIEW_CATEGORIES.map((c) => getRecentByCategory(c, PREVIEW_COUNT)),
   ]);
 
@@ -50,12 +51,19 @@ export default async function HomePage() {
     publishedAt: m.publishedAt,
   }));
 
+  const gallery: Preview[] = galleryPhotos.slice(0, PREVIEW_COUNT).map((g) => ({
+    id: g.id,
+    title: g.caption,
+    snippet: "",
+    publishedAt: g.publishedAt,
+  }));
+
   return (
     <div className="flex flex-col flex-1">
       <TopNav />
       <main className="flex-1">
         <HomeHero entry={latestDaily} />
-        <MoreWriting previews={previews} media={media} />
+        <MoreWriting previews={previews} media={media} gallery={gallery} />
       </main>
       <SiteFooter />
     </div>
